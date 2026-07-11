@@ -1,0 +1,23 @@
+# Gizli anahtarlar
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Vektör veritabanı (büyük dosya)
+chroma_db/
+
+# Yüklenen PDF'ler
+uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

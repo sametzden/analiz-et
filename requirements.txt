@@ -1,0 +1,25 @@
+# ── Core LLM Framework ──────────────────────────────────────────────────────
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-core>=0.3.0
+
+# ── Vector Store ─────────────────────────────────────────────────────────────
+chromadb>=0.5.0
+
+# ── PDF Processing ───────────────────────────────────────────────────────────
+PyMuPDF>=1.24.0          # importlanir: import fitz
+
+# ── Financial Data ───────────────────────────────────────────────────────────
+yfinance>=0.2.40
+
+# ── Optional / Commonly Used with LangChain ──────────────────────────────────
+openai>=1.40.0           # LLM backend (istege bagli)
+tiktoken>=0.7.0          # Token sayma
+sentence-transformers>=3.0.0   # Lokal embedding modelleri
+numpy>=1.26.0
+pandas>=2.2.0
+
+# -- Asama 3: RAG Ajan --------------------------------------------------------
+langchain-anthropic>=0.3.0    # Claude entegrasyonu
+langchain-openai>=0.3.0       # OpenAI alternatifi
+python-dotenv>=1.0.0          # .env dosyasindan API key okuma

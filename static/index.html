@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analiz-Et | AI Finansal Terminal</title>
+  <meta name="description" content="Yapay zeka destekli finansal analiz terminali. Faaliyet raporlarını sorgulayın, canlı borsa verisi alın." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- Markdown renderer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@9/marked.min.js"></script>
+  <!-- TradingView Lightweight Charts -->
+  <script src="https://unpkg.com/lightweight-charts@4/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+
+  <!-- ── Top Bar ──────────────────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          <polyline points="16 7 22 7 22 13"></polyline>
+        </svg>
+        <span>analiz<span class="logo-accent">-et</span></span>
+      </div>
+      <div class="topbar-badge">AI Finansal Terminal</div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Bağlanıyor...</span>
+      </div>
+      <div class="model-badge" id="modelBadge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path>
+        </svg>
+        Claude
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Workspace ─────────────────────────────────────────────────────────── -->
+  <main class="workspace">
+
+    <!-- ── Chat Panel ────────────────────────────────────────────────────── -->
+    <section class="chat-panel">
+
+      <!-- Messages -->
+      <div class="messages" id="messages">
+        <!-- Welcome message -->
+        <div class="welcome-card">
+          <div class="welcome-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+          </div>
+          <h2>Finansal AI Analistinize Hoş Geldiniz</h2>
+          <p>Faaliyet raporlarını sorgulayın, canlı borsa verisi alın ve derinlemesine finansal analiz yapın. Sağ panelden grafik ve hisse takibi yapabilirsiniz.</p>
+          <div class="welcome-features">
+            <div class="feature-item"><span>📚</span> Faaliyet raporu analizi</div>
+            <div class="feature-item"><span>📈</span> Canlı borsa verisi</div>
+            <div class="feature-item"><span>📊</span> Interaktif grafikler</div>
+            <div class="feature-item"><span>📄</span> PDF yükleme</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions" id="quickActions">
+        <button class="qa-chip" data-q="THYAO'nun son dönem FAVÖK değerleri ve Net Borç/FAVÖK oranı nedir? Kaynak göster.">📊 FAVÖK & Net Borç</button>
+        <button class="qa-chip" data-q="THYAO.IS için güncel hisse fiyatı ve F/K oranı nedir? Faaliyet raporundaki değerleme verileriyle karşılaştır.">💹 Değerleme Analizi</button>
+        <button class="qa-chip" data-q="Şirketin faaliyet raporunda belirtilen ana risk faktörleri nelerdir?">⚠️ Risk Faktörleri</button>
+        <button class="qa-chip" data-q="Şirketin son dönem satış geliri büyümesi ve net kâr/zarar marjı nasıl gelişmiş?">📈 Büyüme & Karlılık</button>
+        <button class="qa-chip" data-q="THYAO.IS şirketini yatırımcı perspektifinden 3 maddelik özet değerlendirme yap. Hem rapor verisini hem güncel piyasa verisini kullan.">🔍 Tam Analiz</button>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea
+            id="userInput"
+            placeholder="Finansal soru sorun... (Enter = gönder, Shift+Enter = satır ekle)"
+            rows="1"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" title="Gönder (Enter)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="input-footer">
+          <span>SPK lisanslı AI analisti · Yalnızca bilgi amaçlıdır, yatırım tavsiyesi değildir</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Market Panel ───────────────────────────────────────────────────── -->
+    <aside class="market-panel">
+
+      <!-- Stock Search -->
+      <div class="market-section">
+        <div class="section-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Hisse Takibi
+        </div>
+        <div class="ticker-search">
+          <input type="text" id="tickerInput" placeholder="Hisse kodu (örn: THYAO.IS)" autocomplete="off" />
+          <button class="search-btn" id="searchBtn">Ara</button>
+        </div>
+        <div class="quick-tickers">
+          <button class="ticker-chip" data-ticker="THYAO.IS">THYAO</button>
+          <button class="ticker-chip" data-ticker="ASELS.IS">ASELS</button>
+          <button class="ticker-chip" data-ticker="GARAN.IS">GARAN</button>
+          <button class="ticker-chip" data-ticker="AKBNK.IS">AKBNK</button>
+          <button class="ticker-chip" data-ticker="EREGL.IS">EREGL</button>
+          <button class="ticker-chip" data-ticker="BIMAS.IS">BIMAS</button>
+        </div>
+      </div>
+
+      <!-- Stock Widget (hidden until search) -->
+      <div class="stock-widget" id="stockWidget" style="display:none;">
+        <div class="stock-header">
+          <div>
+            <div class="stock-ticker" id="wTicker"></div>
+            <div class="stock-company" id="wCompany"></div>
+          </div>
+          <div class="stock-price-block">
+            <div class="stock-price" id="wPrice"></div>
+            <div class="stock-change" id="wChange"></div>
+          </div>
+        </div>
+        <div class="stock-grid">
+          <div class="stock-stat"><span class="stat-label">F/K Oranı</span><span class="stat-value" id="wPE">—</span></div>
+          <div class="stock-stat"><span class="stat-label">Piyasa Değ.</span><span class="stat-value" id="wMCap">—</span></div>
+          <div class="stock-stat"><span class="stat-label">52H Yüksek</span><span class="stat-value" id="wHigh">—</span></div>
+          <div class="stock-stat"><span class="stat-label">52H Düşük</span><span class="stat-value" id="wLow">—</span></div>
+          <div class="stock-stat"><span class="stat-label">Hacim</span><span class="stat-value" id="wVolume">—</span></div>
+          <div class="stock-stat"><span class="stat-label">Sektör</span><span class="stat-value" id="wSector">—</span></div>
+        </div>
+        <button class="chart-btn" id="chartBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          Grafik Göster
+        </button>
+      </div>
+
+      <!-- Chart Section (hidden until requested) -->
+      <div class="chart-section" id="chartSection" style="display:none;">
+        <div class="chart-header">
+          <span id="chartTitle">Grafik</span>
+          <div class="period-selector">
+            <button class="period-btn" data-period="1mo">1A</button>
+            <button class="period-btn" data-period="3mo">3A</button>
+            <button class="period-btn active" data-period="1y">1Y</button>
+            <button class="period-btn" data-period="3y">3Y</button>
+          </div>
+          <button class="close-chart-btn" id="closeChartBtn" title="Grafiği kapat">✕</button>
+        </div>
+        <div class="chart-loading" id="chartLoading">
+          <div class="chart-spinner"></div>
+          <span>Grafik yükleniyor...</span>
+        </div>
+        <div id="chartCanvas" style="display:none;"></div>
+        <div id="volumeCanvas" style="display:none;"></div>
+      </div>
+
+      <!-- PDF Upload -->
+      <div class="market-section upload-section">
+        <div class="section-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Rapor Yükle
+        </div>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept=".pdf" hidden />
+          <div class="upload-content" id="uploadContent">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <p>PDF sürükle & bırak<br/><small>veya tıkla seç</small></p>
+          </div>
+        </div>
+        <div class="upload-status" id="uploadStatus" style="display:none;"></div>
+      </div>
+
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
